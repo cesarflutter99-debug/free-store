@@ -133,6 +133,10 @@
     if (estado.cargando && !apps.length) cuerpo = cargando();
     else if (!apps.length) {
       cuerpo = `<div class="vacio"><div class="grande">🛍️</div><b>La tienda está casi lista</b>Muy pronto vas a encontrar aquí apps y juegos para descargar.</div>`;
+    } else if (apps.length < 6) {
+      // Con pocas apps, las secciones repetirían las mismas: una sola lista.
+      const orden = dest.concat(porFecha(apps.filter((a) => !a.destacada)));
+      cuerpo = seccion('📱', 'Apps disponibles', rejilla(orden));
     } else {
       cuerpo =
         (dest.length ? seccion(U.icono.estrella, 'Apps Destacadas', rejilla(dest.slice(0, 10))) : '') +

@@ -324,12 +324,15 @@
     });
 
     // --- GitHub
-    document.getElementById('gh-leer').onclick = async () => {
+    const gh = document.getElementById('gh');
+    let leido = '';
+    const leer = async () => {
       const box = document.getElementById('gh-assets');
+      leido = gh.value.trim();
       box.innerHTML = '<div class="asset"><span>Leyendo la Release…</span></div>';
       try {
-        const r = await leerRelease(document.getElementById('gh').value);
-        if (!r.apks.length) { box.innerHTML = '<div class="asset"><span>Esa Release no tiene archivos .apk.</span></div>'; return; }
+        const r = await leerRelease(gh.value);
+        if (!r.apks.length) { box.innerHTML = '<div class="asset"><span>Esa Release no tiene archivos .apk.</span></div>'; return false; }
         let a32 = r.apks.find((x) => x.bits === 32);
         let a64 = r.apks.find((x) => x.bits === 64);
         const otro = r.apks.find((x) => x.bits === 0);
@@ -343,10 +346,19 @@
         box.innerHTML = r.apks.map((x) => `<div class="asset">📦 <span>${U.esc(x.nombre)}</span>
           <b>${x === a32 ? '32 bits' : x === a64 ? '64 bits' : 'sin usar'}</b> · ${Math.round(x.mb)} MB</div>`).join('') +
           '<div class="asset" style="background:var(--menta)">✅ Enlaces, versión y tamaño rellenados. Revísalos abajo.</div>';
+        return true;
       } catch (err) {
         box.innerHTML = `<div class="asset" style="color:var(--rojo)"><span>${U.esc(err.message)}</span></div>`;
+        return false;
       }
     };
+    document.getElementById('gh-leer').onclick = leer;
+    // Al pegar o escribir un enlace de GitHub, se lee solo.
+    let espera;
+    gh.addEventListener('input', () => {
+      clearTimeout(espera);
+      if (/github\.com\/[^/]+\/[^/]+/i.test(gh.value) && gh.value.trim() !== leido) espera = setTimeout(leer, 500);
+    });
 
     // --- borrar
     const bb = document.getElementById('borrar');
@@ -364,6 +376,10 @@
     // --- guardar
     f.onsubmit = async (e) => {
       e.preventDefault();
+      // Si hay enlace de GitHub pero faltan los APK, leerlo antes de guardar.
+      if (gh.value.trim() && !f.url_32.value.trim() && !f.url_64.value.trim()) {
+        if (!(await leer())) return U.tostada('No pude leer la Release de GitHub. Revisa el enlace.', 'error');
+      }
       const enlaces = ['url_32', 'url_64'].map((k) => f[k].value.trim());
       for (const u of enlaces) {
         if (u && !/^https:\/\//i.test(u)) return U.tostada('Los enlaces deben empezar por https://', 'error');
