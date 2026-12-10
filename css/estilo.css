@@ -393,3 +393,16 @@ svg.i { width: 20px; height: 20px; flex: none; }
 .cifras-admin span { font-size: 12px; }
 .barra-admin .marca-movil { font-size: 16px; }
 .barra-admin .boton { font-size: 13px; padding: 8px 12px; font-weight: 600; border-radius: 10px; }
+
+/* Cuenta atrás de la descarga */
+.cuenta { text-align: center; }
+.cuenta .logo { width: 84px; height: 84px; border-radius: 20px; margin: 4px auto 10px; display: block; object-fit: cover; }
+.cuenta h2 { margin: 0; font-size: 20px; }
+.cuenta .sub { color: var(--suave); font-size: 13px; margin-top: 2px; }
+.aviso-cuenta { margin: 20px 0 10px; font-size: 16px; }
+.aviso-cuenta b { color: var(--verde-claro); font-size: 22px; }
+.barra-cuenta { height: 10px; border-radius: 999px; background: var(--tarjeta2); overflow: hidden; }
+.barra-cuenta i { display: block; height: 100%; width: 0; border-radius: 999px; background: linear-gradient(90deg, var(--verde), var(--verde-claro)); box-shadow: 0 0 12px rgba(47, 227, 154, .5); }
+.cuenta .listo { margin: 16px 0 6px; font-weight: 800; font-size: 16px; }
+.cuenta .pasos { text-align: left; margin: 0 0 10px; padding-left: 22px; color: var(--suave); font-size: 14px; line-height: 1.5; }
+.cuenta .reintentar { display: block; color: var(--verde-claro); font-weight: 700; font-size: 14px; margin: 6px 0 4px; }

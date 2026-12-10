@@ -268,8 +268,9 @@ Solo contamos cuántas veces se descarga cada app, sin saber quién la descarga.
   // ------------------------------------------------------------ descargar
   async function elegirDescarga(a) {
     const opciones = [];
-    if (a.url_32) opciones.push({ bits: 32, url: a.url_32 });
-    if (a.url_64) opciones.push({ bits: 64, url: a.url_64 });
+    const enl = U.enlacesApk(a);
+    if (enl[32]) opciones.push({ bits: 32, url: enl[32] });
+    if (enl[64]) opciones.push({ bits: 64, url: enl[64] });
     if (!opciones.length) return;
 
     const det = await U.detectarBits();
@@ -303,19 +304,63 @@ Solo contamos cuántas veces se descarga cada app, sin saber quién la descarga.
       const op = e.target.closest('.opcion');
       if (!op) return;
       const o = opciones.find((x) => x.bits === Number(op.dataset.bits));
-      cerrar();
-      a.descargas = (a.descargas || 0) + 1;
-      anotarDescarga(a, o.bits);
-      Supa.contarDescarga(a.id).then((n) => { if (n) { a.descargas = n; pintar(); } }).catch(() => {});
-      pintar();
-      if (Supa.demo) {
-        U.tostada('Modo demostración: en la tienda real aquí empieza la descarga.');
-      } else {
-        U.tostada('⬇️ Descargando ' + a.nombre + ' (' + o.bits + ' bits)…');
-        location.href = o.url;
-      }
+      cuentaAtras(velo, a, o);
     });
     document.body.appendChild(velo);
+  }
+
+  // Pantalla "Tu descarga comenzará en 3, 2, 1" con barra, y luego descarga directa.
+  function cuentaAtras(velo, a, o) {
+    const ventana = velo.querySelector('.ventana');
+    const interno = U.navegadorInterno();
+    ventana.innerHTML = `
+      <div class="cuenta">
+        <img class="logo" src="${U.esc(U.url(a.logo_url))}" alt="">
+        <h2>${U.esc(a.nombre)}</h2>
+        <div class="sub">${o.bits} bits · versión ${U.esc(a.version)}${a.tamano ? ' · ' + U.esc(U.tamano(a.tamano)) : ''}</div>
+        <p class="aviso-cuenta">Tu descarga comenzará en <b id="seg">3</b></p>
+        <div class="barra-cuenta"><i id="relleno"></i></div>
+        <div id="despues" hidden>
+          <p class="listo">✅ ¡Descarga iniciada!</p>
+          <ol class="pasos">
+            <li>Espera a que termine en la barra de notificaciones.</li>
+            <li>Toca el archivo descargado para instalarlo.</li>
+            <li>Si Android lo pide, permite <b>“instalar apps desconocidas”</b>.</li>
+          </ol>
+          <a class="reintentar" href="${U.esc(o.url)}">¿No empezó? Toca aquí para descargar</a>
+          ${interno ? `<div class="ayuda">Estás dentro de otra app (Instagram, Facebook…). Si no descarga, toca <b>⋮</b> arriba a la derecha y elige <b>“Abrir en Chrome”</b>.</div>` : ''}
+        </div>
+        <button class="boton secundario ancho" style="margin-top:14px" data-cerrar>Cerrar</button>
+      </div>`;
+
+    a.descargas = (a.descargas || 0) + 1;
+    anotarDescarga(a, o.bits);
+    Supa.contarDescarga(a.id).then((n) => { if (n) a.descargas = n; }).catch(() => {});
+
+    const seg = ventana.querySelector('#seg');
+    const relleno = ventana.querySelector('#relleno');
+    // La barra avanza con el reloj, así va siempre a la par del número.
+    const inicio = Date.now();
+    const avanza = setInterval(() => {
+      const p = Math.min(1, (Date.now() - inicio) / 3000);
+      relleno.style.width = (p * 100) + '%';
+      if (p >= 1 || !document.body.contains(velo)) clearInterval(avanza);
+    }, 50);
+    let n = 3;
+    const t = setInterval(() => {
+      if (!document.body.contains(velo)) return clearInterval(t); // la cerraron
+      n -= 1;
+      if (n > 0) { seg.textContent = n; return; }
+      clearInterval(t);
+      ventana.querySelector('.aviso-cuenta').innerHTML = '<b>Descargando…</b>';
+      ventana.querySelector('#despues').hidden = false;
+      if (Supa.demo) U.tostada('Modo demostración: en la tienda real aquí empieza la descarga.');
+      else location.href = o.url; // el enlace del APK descarga directo, sin abrir GitHub
+    }, 1000);
+    // Al cerrar se repinta para ver el contador de descargas actualizado.
+    velo.addEventListener('click', (e) => {
+      if (e.target === velo || e.target.closest('[data-cerrar]')) pintar();
+    });
   }
 
   // ------------------------------------------------------------ menú

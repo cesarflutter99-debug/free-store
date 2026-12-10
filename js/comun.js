@@ -16,6 +16,27 @@
     return '';
   };
 
+  // Enlaces de descarga directa de una app. Si en vez del APK guardaron el
+  // enlace de la página de la Release (…/releases/tag/v1.0.0), se arma el
+  // enlace directo con los nombres de siempre: <repo>-<versión>-32bit.apk
+  U.enlacesApk = function (a) {
+    const rel = /^https:\/\/github\.com\/([^/]+)\/([^/#?]+)\/releases\/tag\/([^/#?]+)\/?$/i;
+    const directo = (u, bits) => {
+      const m = String(u || '').trim().match(rel);
+      if (!m) return String(u || '').trim();
+      const ver = m[3].replace(/^v/i, '');
+      return `https://github.com/${m[1]}/${m[2]}/releases/download/${m[3]}/${m[2]}-${ver}-${bits}bit.apk`;
+    };
+    const r32 = rel.test(a.url_32 || ''), r64 = rel.test(a.url_64 || '');
+    return {
+      32: directo(a.url_32 || (r64 ? a.url_64 : ''), 32),
+      64: directo(a.url_64 || (r32 ? a.url_32 : ''), 64),
+    };
+  };
+
+  // Navegadores de dentro de apps (Instagram, Facebook…) que suelen bloquear descargas.
+  U.navegadorInterno = () => /Instagram|FBAN|FBAV|FB_IAB|Messenger|Line\/|TikTok|musical_ly|Snapchat|wv\)/i.test(navigator.userAgent);
+
   // "28" -> "28 MB"; si ya trae unidad (MB, KB, GB) se deja igual.
   U.tamano = function (t) {
     t = String(t || '').trim();
