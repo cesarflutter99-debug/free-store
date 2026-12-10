@@ -16,6 +16,12 @@
     return '';
   };
 
+  // "28" -> "28 MB"; si ya trae unidad (MB, KB, GB) se deja igual.
+  U.tamano = function (t) {
+    t = String(t || '').trim();
+    return /^\d+([.,]\d+)?$/.test(t) ? t + ' MB' : t.replace(/^(\d+([.,]\d+)?)\s*(mb|kb|gb)$/i, (m, n, d, u) => n + ' ' + u.toUpperCase());
+  };
+
   U.numero = function (n) {
     n = Number(n) || 0;
     if (n >= 1e6) return (n / 1e6).toFixed(n >= 1e7 ? 0 : 1).replace('.', ',') + ' M';

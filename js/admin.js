@@ -223,7 +223,7 @@
               <input type="text" name="categoria" list="cats" required value="${U.esc(d.categoria)}" placeholder="Elige o escribe una">
               <datalist id="cats">${cats.map((c) => `<option value="${U.esc(c)}">`).join('')}</datalist></label>
             <label class="campo"><span>Versión *</span><input type="text" name="version" required maxlength="20" value="${U.esc(d.version)}"></label>
-            <label class="campo"><span>Tamaño</span><input type="text" name="tamano" maxlength="20" value="${U.esc(d.tamano)}" placeholder="Ej.: 25 MB"></label>
+            <label class="campo"><span>Tamaño</span><input type="text" name="tamano" maxlength="20" value="${U.esc(U.tamano(d.tamano))}" placeholder="Ej.: 25 MB"></label>
           </div>
           <label class="campo"><span>Requiere</span>
             <select name="android_min">${ANDROIDS.map((v) => `<option value="${v}" ${v === d.android_min ? 'selected' : ''}>${v ? v + ' o superior' : '—'}</option>`).join('')}</select></label>
@@ -419,7 +419,7 @@
           resumen: f.resumen.value.trim(),
           categoria: f.categoria.value.trim() || 'Apps',
           version: f.version.value.trim() || '1.0.0',
-          tamano: f.tamano.value.trim(),
+          tamano: U.tamano(f.tamano.value),
           android_min: f.android_min.value,
           descripcion: f.descripcion.value.trim(),
           novedades: f.novedades.value.trim(),

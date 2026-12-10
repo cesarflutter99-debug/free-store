@@ -251,7 +251,7 @@ Solo contamos cuántas veces se descarga cada app, sin saber quién la descarga.
       <div class="datos">
         <div class="dato"><b>${U.numero(a.descargas)}</b><span>descargas</span></div>
         <div class="dato"><b>${U.esc(a.version)}</b><span>versión</span></div>
-        <div class="dato"><b>${U.esc(a.tamano || '—')}</b><span>tamaño</span></div>
+        <div class="dato"><b>${U.esc(U.tamano(a.tamano) || '—')}</b><span>tamaño</span></div>
         <div class="dato"><b>${U.esc(a.android_min || '—')}</b><span>requiere</span></div>
       </div>
       <button class="boton principal ancho grande" data-bajar="${U.esc(a.id)}" ${hay ? '' : 'disabled'}>
@@ -282,7 +282,7 @@ Solo contamos cuántas veces se descarga cada app, sin saber quién la descarga.
       <div class="cab">
         <img class="logo" src="${U.esc(U.url(a.logo_url))}" alt="">
         <div><h2>Descargar ${U.esc(a.nombre)}</h2>
-        <div class="sub">Versión ${U.esc(a.version)}${a.tamano ? ' · ' + U.esc(a.tamano) : ''}</div></div>
+        <div class="sub">Versión ${U.esc(a.version)}${a.tamano ? ' · ' + U.esc(U.tamano(a.tamano)) : ''}</div></div>
       </div>
       ${opciones.map((o) => `
         <button class="opcion ${o.bits === rec ? 'recomendada' : ''}" data-bits="${o.bits}">

@@ -367,3 +367,29 @@ svg.i { width: 20px; height: 20px; flex: none; }
 .cifras-admin .caja { padding: 14px 16px; }
 .cifras-admin b { display: block; font-size: 24px; }
 .cifras-admin span { color: var(--suave); font-size: 13px; }
+
+/* Administración más compacta y sobria */
+.admin { font-size: 14px; }
+.admin-cab { margin: 16px 0 10px; }
+.admin-cab h1 { font-size: 20px; font-weight: 700; letter-spacing: -.3px; }
+.admin .caja { padding: 16px; }
+.admin .caja h2 { font-size: 15px; font-weight: 700; margin-bottom: 12px; }
+.admin .campo { margin-bottom: 12px; }
+.admin .campo > span { font-size: 12px; font-weight: 600; color: var(--suave); margin-bottom: 4px; }
+.admin .campo input[type=text], .admin .campo input[type=email], .admin .campo input[type=password], .admin .campo input[type=url],
+.admin .campo textarea, .admin .campo select, .admin .github input { font-size: 14px; padding: 9px 11px; }
+.admin .campo textarea { min-height: 90px; }
+.admin .boton { font-size: 13px; padding: 9px 14px; font-weight: 600; border-radius: 10px; }
+.admin .boton.grande { font-size: 14px; padding: 11px 18px; }
+.admin .asset { font-size: 12px; padding: 7px 10px; }
+.admin .ayuda { font-size: 12px; }
+.lista-admin .fila-app { padding: 10px 14px; }
+.lista-admin .fila-app .logo { width: 40px; height: 40px; }
+.lista-admin .fila-app h3 { font-size: 14px; font-weight: 600; }
+.lista-admin .fila-app .meta { font-size: 12px; }
+.estado { font-size: 10px; font-weight: 700; }
+.cifras-admin .caja { padding: 12px 14px; }
+.cifras-admin b { font-size: 20px; font-weight: 700; }
+.cifras-admin span { font-size: 12px; }
+.barra-admin .marca-movil { font-size: 16px; }
+.barra-admin .boton { font-size: 13px; padding: 8px 12px; font-weight: 600; border-radius: 10px; }
