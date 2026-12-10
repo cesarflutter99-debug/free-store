@@ -3,8 +3,8 @@
 // está hecha para ir dentro de páginas y apps: no es secreta).
 // NUNCA pongas aquí la clave "secret" ni la "service_role".
 window.FREESTORE = {
-  supabaseUrl: '',  // ej.: 'https://xxxxxxxx.supabase.co'
-  supabaseKey: '',  // ej.: 'sb_publishable_...'
+  supabaseUrl: 'https://rzthniencrpgnhltjpzg.supabase.co',
+  supabaseKey: 'sb_publishable_DCyI4OVpmWa78MjFcAKV3Q_7qzMg5_l',
   bucket: 'store',
 
   // Enlaces del pie de página. Déjalos vacíos ('') para que no salgan.
