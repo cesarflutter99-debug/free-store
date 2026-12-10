@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 320">
+  <defs>
+    <linearGradient id="b-tel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2fe39a"/><stop offset="1" stop-color="#0a8a5c"/>
+    </linearGradient>
+    <linearGradient id="b-marco" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e8f3ff"/><stop offset="1" stop-color="#9fb6cc"/>
+    </linearGradient>
+    <linearGradient id="b-azul" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3ab0ff"/><stop offset="1" stop-color="#1572e8"/>
+    </linearGradient>
+    <linearGradient id="b-nar" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffb347"/><stop offset="1" stop-color="#ff7a1a"/>
+    </linearGradient>
+    <linearGradient id="b-vio" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#6d28d9"/>
+    </linearGradient>
+    <linearGradient id="b-ros" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff7eb3"/><stop offset="1" stop-color="#e11d74"/>
+    </linearGradient>
+    <filter id="b-sombra" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#00140c" flood-opacity=".35"/>
+    </filter>
+  </defs>
+
+  <!-- órbita trasera -->
+  <ellipse cx="270" cy="190" rx="150" ry="42" fill="none" stroke="#5cf2b6" stroke-width="6" opacity=".35" transform="rotate(-14 270 190)"/>
+
+  <!-- teléfono -->
+  <g transform="rotate(14 280 160)" filter="url(#b-sombra)">
+    <rect x="205" y="20" width="150" height="290" rx="26" fill="url(#b-marco)"/>
+    <rect x="213" y="28" width="134" height="274" rx="20" fill="url(#b-tel)"/>
+    <rect x="258" y="36" width="44" height="9" rx="4.5" fill="#0d1f18" opacity=".7"/>
+    <path d="M213 140 L347 90 L347 200 L213 250 Z" fill="#ffffff" opacity=".07"/>
+    <!-- robot -->
+    <g fill="#ffffff">
+      <path d="M244 170a36 36 0 0 1 72 0z"/>
+      <rect x="244" y="176" width="72" height="62" rx="9"/>
+      <rect x="229" y="176" width="12" height="44" rx="6"/>
+      <rect x="319" y="176" width="12" height="44" rx="6"/>
+      <rect x="257" y="236" width="12" height="26" rx="6"/>
+      <rect x="291" y="236" width="12" height="26" rx="6"/>
+    </g>
+    <g stroke="#ffffff" stroke-width="5" stroke-linecap="round">
+      <path d="M262 137l-9-14"/><path d="M298 137l9-14"/>
+    </g>
+    <circle cx="267" cy="154" r="5" fill="#0b9a68"/>
+    <circle cx="293" cy="154" r="5" fill="#0b9a68"/>
+  </g>
+
+  <!-- órbita delantera -->
+  <path d="M128 222 A150 42 -14 0 0 418 152" fill="none" stroke="#5cf2b6" stroke-width="6" stroke-linecap="round" transform="rotate(0)"/>
+
+  <!-- iconos flotantes (genéricos) -->
+  <g filter="url(#b-sombra)">
+    <!-- música -->
+    <g transform="translate(70 150) rotate(-10)">
+      <rect width="78" height="78" rx="20" fill="url(#b-nar)"/>
+      <path d="M33 22v28a9 9 0 1 1-6-8.5V26l26-6v24a9 9 0 1 1-6-8.5V24z" fill="#fff" transform="translate(-2 4)"/>
+    </g>
+    <!-- mando -->
+    <g transform="translate(410 70) rotate(8)">
+      <rect width="80" height="80" rx="20" fill="url(#b-vio)"/>
+      <rect x="14" y="28" width="52" height="28" rx="14" fill="#fff"/>
+      <path d="M27 36v12M21 42h12" stroke="#6d28d9" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="52" cy="38" r="3.4" fill="#6d28d9"/><circle cx="58" cy="45" r="3.4" fill="#6d28d9"/>
+    </g>
+    <!-- engranaje -->
+    <g transform="translate(400 200) rotate(-6)">
+      <rect width="76" height="76" rx="20" fill="url(#b-azul)"/>
+      <g transform="translate(38 38)" fill="#fff">
+        <circle r="15"/>
+        <rect x="-5" y="-24" width="10" height="12" rx="2"/>
+        <rect x="-5" y="12" width="10" height="12" rx="2"/>
+        <rect x="-24" y="-5" width="12" height="10" rx="2"/>
+        <rect x="12" y="-5" width="12" height="10" rx="2"/>
+        <rect x="-5" y="-24" width="10" height="12" rx="2" transform="rotate(45)"/>
+        <rect x="-5" y="12" width="10" height="12" rx="2" transform="rotate(45)"/>
+        <rect x="-24" y="-5" width="12" height="10" rx="2" transform="rotate(45)"/>
+        <rect x="12" y="-5" width="12" height="10" rx="2" transform="rotate(45)"/>
+      </g>
+      <circle cx="38" cy="38" r="6" fill="#1572e8"/>
+    </g>
+    <!-- cámara -->
+    <g transform="translate(110 40) rotate(-8)">
+      <rect width="70" height="70" rx="18" fill="url(#b-ros)"/>
+      <rect x="15" y="24" width="40" height="28" rx="7" fill="#fff"/>
+      <circle cx="35" cy="38" r="8" fill="#e11d74"/>
+      <rect x="27" y="19" width="16" height="7" rx="3" fill="#fff"/>
+    </g>
+  </g>
+
+  <!-- estrellitas -->
+  <g fill="#5cf2b6">
+    <path d="M200 40l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/>
+    <path d="M470 30l2.5 6.5 6.5 2.5-6.5 2.5-2.5 6.5-2.5-6.5-6.5-2.5 6.5-2.5z"/>
+    <path d="M40 260l2.5 6.5 6.5 2.5-6.5 2.5-2.5 6.5-2.5-6.5-6.5-2.5 6.5-2.5z"/>
+    <path d="M370 290l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>
+  </g>
+  <g stroke="#5cf2b6" stroke-width="5" stroke-linecap="round">
+    <path d="M478 140l14-10"/><path d="M470 120l8-20"/>
+  </g>
+</svg>

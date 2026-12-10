@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Free Store · Tu tienda de APK favorita</title>
+  <meta name="description" content="Free Store: descarga gratis apps y juegos para Android, de forma rápida y segura.">
+  <meta name="theme-color" content="#0d3b2e">
+  <meta property="og:title" content="Free Store">
+  <meta property="og:description" content="Tu tienda de APK favorita. Descarga apps y juegos gratis.">
+  <meta property="og:image" content="img/logo-512.png">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/logo-512.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/estilo.css?v=4">
+</head>
+<body>
+  <div class="marco">
+    <!-- barra lateral (computadora) -->
+    <aside class="lateral">
+      <a class="marca-lat" href="#/">
+        <img src="img/logo.svg" alt="">
+        <div class="palabra"><span class="f">Free</span> <span class="s">Store</span></div>
+        <div class="lema">Descarga • Explora • Disfruta</div>
+      </a>
+      <nav class="menu" id="menu"></nav>
+      <div class="promo-lat">
+        <div class="cohete">🚀</div>
+        <b>Apps increíbles<br>gratis para ti</b>
+        <a class="boton principal" href="#/novedades">¡Explora ahora!</a>
+      </div>
+      <div class="robot-lat" id="robot"></div>
+    </aside>
+
+    <div class="zona">
+      <header class="superior">
+        <div class="dentro">
+          <a class="marca-movil" href="#/"><img src="img/logo.svg" alt=""><span>Free Store</span></a>
+          <label class="buscador">
+            <span id="ic-buscar"></span>
+            <input id="buscar" type="search" placeholder="Buscar apps..." autocomplete="off" aria-label="Buscar apps">
+          </label>
+          <a class="redondo" href="#/novedades" id="campana" title="Novedades" aria-label="Novedades"></a>
+          <a class="redondo verde" href="#/biblioteca" id="perfil" title="Mi Biblioteca" aria-label="Mi Biblioteca"></a>
+        </div>
+      </header>
+
+      <main class="contenido" id="vista"></main>
+
+      <footer class="pie">
+        <div class="dentro">
+          <a class="marca-pie" href="#/"><img src="img/logo.svg" alt=""> Free Store</a>
+          <nav>
+            <a href="#/nosotros/terminos">Términos de Uso</a>
+            <a href="#/nosotros/privacidad">Política de Privacidad</a>
+            <a href="#/nosotros/contacto">Contacto</a>
+          </nav>
+          <span class="hecho">Hecho con ❤️ para la comunidad</span>
+          <div class="redes" id="redes"></div>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- menú inferior (teléfono) -->
+  <nav class="menu-movil" id="menu-movil"></nav>
+
+  <script src="js/config.js?v=4"></script>
+  <script src="js/demo.js?v=4"></script>
+  <script src="js/supa.js?v=4"></script>
+  <script src="js/comun.js?v=4"></script>
+  <script src="js/tienda.js?v=4"></script>
+</body>
+</html>
